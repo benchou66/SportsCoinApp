@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>運動幣 APP — 永續點數經濟生態圈</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;600;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #ffffff;
+  --surface: #f4f6f9;
+  --surface2: #e8ecf2;
+  --border: rgba(0,0,0,0.09);
+  --border2: rgba(0,0,0,0.18);
+  --text: #0f1117;
+  --muted: #6b7280;
+  --accent: #1a6b2e;
+  --accent-light: #e8f5ec;
+  --accent2: #1355a0;
+  --accent2-light: #e6eef8;
+  --accent3: #a04800;
+  --accent3-light: #fef0e6;
+  --accent4: #9b0030;
+  --accent4-light: #fce8ee;
+  --accent5: #5500bb;
+  --accent5-light: #f0eaff;
+  --serif: 'Noto Serif TC', serif;
+  --mono: 'Space Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+section[id], div[id] { scroll-margin-top: 72px; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--serif);
+  font-weight: 300;
+  line-height: 1.8;
+  overflow-x: hidden;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.2rem 3rem;
+  background: rgba(255,255,255,0.88);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+  position: relative;
+  padding-bottom: 2px;
+}
+.nav-links a:hover { color: var(--text); }
+.nav-links a.active {
+  color: var(--accent);
+  font-weight: 700;
+}
+.nav-links a.active::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0; right: 0;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 1px;
+}
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8rem 3rem 4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,0,0,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+
+.hero-glow {
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(45,122,0,0.07) 0%, transparent 70%);
+  top: 10%; left: -10%;
+  pointer-events: none;
+}
+.hero-glow2 {
+  position: absolute;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,119,170,0.06) 0%, transparent 70%);
+  bottom: 10%; right: 5%;
+  pointer-events: none;
+}
+
+.hero-tag {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  background: var(--accent-light);
+  border: 1px solid rgba(26,107,46,0.3);
+  padding: 0.35rem 0.9rem;
+  border-radius: 2px;
+  margin-bottom: 2.5rem;
+  text-transform: uppercase;
+  font-weight: 700;
+  animation: fadeUp 0.8s ease both;
+}
+
+.hero h1 {
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: clamp(3rem, 8vw, 7rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
+  animation: fadeUp 0.8s 0.1s ease both;
+}
+
+.hero h1 .accent { color: var(--accent); }
+
+.hero-sub {
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  color: var(--muted);
+  max-width: 560px;
+  margin-bottom: 3.5rem;
+  font-weight: 300;
+  animation: fadeUp 0.8s 0.2s ease both;
+}
+
+.hero-pills {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  animation: fadeUp 0.8s 0.3s ease both;
+}
+
+.pill {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  padding: 0.5rem 1.2rem;
+  border-radius: 2px;
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  color: var(--muted);
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 3rem; left: 3rem;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  animation: fadeUp 1s 0.6s ease both;
+}
+.hero-scroll::after {
+  content: '';
+  width: 60px;
+  height: 1px;
+  background: var(--muted);
+  display: block;
+}
+
+/* ─── SECTION SHARED ─── */
+section {
+  padding: 6rem 3rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-tag {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-weight: 700;
+}
+.section-tag::before {
+  content: '';
+  width: 30px;
+  height: 2px;
+  background: var(--accent);
+  display: block;
+  border-radius: 1px;
+}
+
+.section-title {
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+}
+
+.section-desc {
+  color: var(--muted);
+  max-width: 600px;
+  margin-bottom: 4rem;
+  font-size: 1.05rem;
+}
+
+/* ─── FULL BLEED DIVIDER ─── */
+.divider {
+  width: 100%;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ─── THREE DIMS ─── */
+.dims-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.dim-card {
+  background: var(--surface);
+  padding: 2.5rem 2rem;
+  position: relative;
+  transition: background 0.3s, border-left-color 0.3s;
+  border-left: 4px solid transparent;
+}
+.dim-card:hover {
+  background: var(--bg);
+  border-left-color: var(--accent);
+}
+
+.dim-num {
+  font-family: var(--mono);
+  font-size: 4rem;
+  font-weight: 700;
+  opacity: 0.06;
+  position: absolute;
+  top: 1rem;
+  right: 1.5rem;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.dim-icon {
+  width: 44px; height: 44px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  margin-bottom: 1.5rem;
+}
+
+.dim-title {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.3rem;
+  margin-bottom: 0.75rem;
+}
+
+.dim-desc {
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.dim-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.dim-tag {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  padding: 0.3rem 0.7rem;
+  border-radius: 2px;
+  border: 1px solid;
+}
+
+/* ─── BENCHMARK ─── */
+.benchmark-full {
+  background: var(--surface);
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.benchmark-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  border-bottom: 1px solid var(--border);
+}
+
+.bm-tab {
+  padding: 1.5rem 2rem;
+  cursor: pointer;
+  border-right: 1px solid var(--border);
+  transition: background 0.2s;
+  position: relative;
+}
+.bm-tab:last-child { border-right: none; }
+.bm-tab:hover { background: var(--surface2); }
+.bm-tab.active { background: var(--accent-light); }
+.bm-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--accent);
+}
+.bm-tab.active .bm-name { color: var(--accent); }
+
+.bm-country {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+
+.bm-name {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.bm-content {
+  display: none;
+  padding: 3rem;
+}
+.bm-content.active { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+
+.bm-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.stat-block {
+  border-left: 3px solid var(--accent);
+  padding-left: 1.5rem;
+  background: var(--accent-light);
+  padding: 1rem 1rem 1rem 1.5rem;
+  border-radius: 0 4px 4px 0;
+}
+
+.stat-num {
+  font-family: var(--mono);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+  margin-bottom: 0.3rem;
+}
+
+.stat-label {
+  font-size: 0.78rem;
+  color: var(--accent);
+  opacity: 0.7;
+  letter-spacing: 0.03em;
+}
+
+.bm-details h3 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.bm-details p {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.8;
+  margin-bottom: 1rem;
+}
+
+.bm-highlights {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.bm-highlight {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+}
+
+.bm-highlight::before {
+  content: '→';
+  color: var(--accent);
+  font-family: var(--mono);
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+/* ─── INTEGRATION TABLE ─── */
+.int-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.int-table th {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 1rem 1.5rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  font-weight: 400;
+}
+
+.int-table td {
+  padding: 1.2rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  line-height: 1.6;
+}
+
+.int-table tr:last-child td { border-bottom: none; }
+
+.int-table tr:hover td { background: var(--surface2); }
+
+.scheme-badge {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 2px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.pro { color: var(--accent); }
+.con { color: var(--accent4); }
+.rec { color: var(--accent2); }
+
+/* ─── FEATURE MODULES ─── */
+.modules-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 1px;
+}
+
+.modules-grid2 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.module-card {
+  background: var(--surface);
+  padding: 2rem;
+  transition: background 0.2s;
+}
+.module-card:hover { background: var(--surface2); }
+
+.module-ver {
+  font-family: var(--mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.15em;
+  padding: 0.2rem 0.6rem;
+  border-radius: 2px;
+  margin-bottom: 1.2rem;
+  display: inline-block;
+}
+
+.ver-core { background: var(--accent-light); color: var(--accent); border: 1px solid rgba(26,107,46,0.3); font-weight: 700; }
+.ver-eco  { background: var(--accent3-light); color: var(--accent3); border: 1px solid rgba(160,72,0,0.3); font-weight: 700; }
+.ver-ext  { background: var(--accent5-light); color: var(--accent5); border: 1px solid rgba(85,0,187,0.3); font-weight: 700; }
+
+.module-title {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.module-desc {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.module-items {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.module-item {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.module-item::before {
+  content: '·';
+  color: var(--accent);
+  font-size: 1rem;
+}
+
+/* ─── COMPARISON ─── */
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.compare-table th {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  font-weight: 600;
+  padding: 1.2rem 2rem;
+  text-align: left;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.compare-table th:first-child {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 400;
+  width: 18%;
+}
+
+.compare-table th.new-col {
+  color: var(--accent);
+  border-left: 3px solid var(--accent);
+  background: var(--accent-light);
+}
+
+.compare-table td {
+  padding: 1rem 2rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.88rem;
+  vertical-align: middle;
+}
+
+.compare-table td:first-child {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+}
+
+.compare-table td.new-col {
+  border-left: 3px solid var(--accent);
+  color: var(--accent);
+  background: var(--accent-light);
+  font-weight: 600;
+}
+
+.compare-table tr:hover td { background: var(--surface2); }
+
+/* ─── RISKS ─── */
+.risks-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.risk-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+.risk-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+
+.risk-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 4px;
+}
+
+.risk-tech  { border-top: none; }
+.risk-tech::before  { background: var(--accent2); }
+.risk-policy { border-top: none; }
+.risk-policy::before { background: var(--accent3); }
+.risk-ux { border-top: none; }
+.risk-ux::before { background: var(--accent4); }
+
+.risk-type {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+
+.risk-title {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.risk-desc {
+  font-size: 0.84rem;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 1.2rem;
+}
+
+.risk-solution {
+  font-size: 0.8rem;
+  line-height: 1.6;
+  padding: 0.75rem 1rem;
+  background: var(--surface2);
+  border-radius: 2px;
+  border-left: 2px solid;
+}
+.risk-tech .risk-solution { border-color: var(--accent2); }
+.risk-policy .risk-solution { border-color: var(--accent3); }
+.risk-ux .risk-solution { border-color: var(--accent4); }
+
+/* ─── FOOTER ─── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-brand {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+.footer-note {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  color: var(--muted);
+  opacity: 0.5;
+}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ─── CHALLENGE SECTION ─── */
+.challenge-row {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 4rem;
+  align-items: start;
+  margin-bottom: 3rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.challenge-row:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.challenge-num {
+  font-family: var(--mono);
+  font-size: 4rem;
+  font-weight: 700;
+  color: var(--accent);
+  opacity: 0.2;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.challenge-label {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+.challenge-desc {
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+/* ─── ROADMAP ─── */
+.roadmap {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.roadmap-phase {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 2rem;
+  position: relative;
+  padding-bottom: 3rem;
+}
+
+.roadmap-phase:last-child { padding-bottom: 0; }
+
+.roadmap-phase::before {
+  content: '';
+  position: absolute;
+  left: 56px;
+  top: 36px;
+  bottom: 0;
+  width: 1px;
+  background: var(--border);
+}
+.roadmap-phase:last-child::before { display: none; }
+
+.roadmap-dot {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  border: 2px solid;
+  position: absolute;
+  left: 51px;
+  top: 12px;
+  background: var(--bg);
+}
+
+.roadmap-ver-label {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  padding-top: 0.8rem;
+  text-align: right;
+}
+
+.roadmap-content {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1.5rem 2rem;
+}
+
+.roadmap-content h3 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.roadmap-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.roadmap-item {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 2px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+/* ─── SECTION BACKGROUND ALTERNATING ─── */
+.section-alt {
+  background: var(--surface);
+  max-width: 100%;
+  padding: 6rem 0;
+}
+
+.section-alt > .inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 3rem;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  .hero { padding: 7rem 1.5rem 3rem; }
+  section { padding: 4rem 1.5rem; }
+  .dims-grid { grid-template-columns: 1fr; }
+  .modules-grid, .modules-grid2 { grid-template-columns: 1fr; }
+  .risks-grid { grid-template-columns: 1fr; }
+  .bm-content.active { grid-template-columns: 1fr; }
+  .benchmark-header { grid-template-columns: 1fr; }
+  .compare-table { font-size: 0.78rem; }
+  .compare-table th, .compare-table td { padding: 0.8rem 1rem; }
+  .challenge-row { grid-template-columns: 1fr; gap: 1rem; }
+  .roadmap-phase { grid-template-columns: 80px 1fr; }
+  footer { flex-direction: column; gap: 1rem; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">運動幣 APP 規劃書</div>
+  <ul class="nav-links">
+    <li><a href="javascript:void(0)" onclick="scrollTo('overview')">概覽</a></li>
+    <li><a href="javascript:void(0)" onclick="scrollTo('benchmark')">國際案例</a></li>
+    <li><a href="javascript:void(0)" onclick="scrollTo('tech')">技術整合</a></li>
+    <li><a href="javascript:void(0)" onclick="scrollTo('features')">功能規格</a></li>
+    <li><a href="javascript:void(0)" onclick="scrollTo('compare')">差異對照</a></li>
+    <li><a href="javascript:void(0)" onclick="scrollTo('risks')">風險評估</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-tag">系統規劃 / 功能規格書 v1.0</div>
+  <h1>運動幣<br><span class="accent">APP</span></h1>
+  <p class="hero-sub">從「單次抽籤發放」轉型為<br>永續的點數經濟生態圈</p>
+  <div class="hero-pills">
+    <span class="pill">體驗升級</span>
+    <span class="pill">安全機制</span>
+    <span class="pill">生態延伸</span>
+    <span class="pill">政策載體</span>
+    <span class="pill">HealthKit × LBS × 遊戲化</span>
+  </div>
+  <div class="hero-scroll">Scroll to explore</div>
+</div>
+
+<!-- OVERVIEW: THREE DIMENSIONS -->
+<section id="overview">
+  <div class="section-tag">核心定位</div>
+  <h2 class="section-title reveal">三個核心維度</h2>
+  <p class="section-desc reveal">運動幣 APP 是政策落實的「載體」，以三大維度構成永續生態圈的基礎框架。</p>
+
+  <div class="dims-grid reveal">
+    <div class="dim-card">
+      <div class="dim-num">01</div>
+      <div class="dim-icon" style="background: rgba(45,122,0,0.1);">🏃</div>
+      <div class="dim-title">體驗升級</div>
+      <div class="dim-desc">從被動等待抽籤，轉為主動累積運動幣。透過 HealthKit / Android Health Connect 被動計步，結合 LBS 場館打卡主動核實，打造無摩擦的每日回訪體驗。</div>
+      <div class="dim-tags">
+        <span class="dim-tag" style="border-color: rgba(45,122,0,0.35); color: var(--accent);">HealthKit</span>
+        <span class="dim-tag" style="border-color: rgba(45,122,0,0.35); color: var(--accent);">LBS 打卡</span>
+        <span class="dim-tag" style="border-color: rgba(45,122,0,0.35); color: var(--accent);">遊戲化</span>
+      </div>
+    </div>
+    <div class="dim-card">
+      <div class="dim-num">02</div>
+      <div class="dim-icon" style="background: rgba(245,165,66,0.1);">🔐</div>
+      <div class="dim-title">安全機制</div>
+      <div class="dim-desc">政府級資安要求。TW FidO / 健保卡雙因素身份核實，防多帳刷幣、步數異常偵測 AI、完整稽核日誌，讓每一枚運動幣都具備公信力。</div>
+      <div class="dim-tags">
+        <span class="dim-tag" style="border-color: rgba(245,165,66,0.3); color: var(--accent3);">TW FidO</span>
+        <span class="dim-tag" style="border-color: rgba(245,165,66,0.3); color: var(--accent3);">防刷 AI</span>
+        <span class="dim-tag" style="border-color: rgba(245,165,66,0.3); color: var(--accent3);">稽核日誌</span>
+      </div>
+    </div>
+    <div class="dim-card">
+      <div class="dim-num">03</div>
+      <div class="dim-icon" style="background: rgba(66,200,245,0.1);">🌐</div>
+      <div class="dim-title">生態延伸</div>
+      <div class="dim-desc">運動幣不只是「券」。商家兌換聯盟（場館、運動品牌、餐飲）、悠遊付整合、跨政策串接（文化幣、數發部），構建真正的點數經濟循環。</div>
+      <div class="dim-tags">
+        <span class="dim-tag" style="border-color: rgba(66,200,245,0.3); color: var(--accent2);">商家聯盟</span>
+        <span class="dim-tag" style="border-color: rgba(66,200,245,0.3); color: var(--accent2);">悠遊付</span>
+        <span class="dim-tag" style="border-color: rgba(66,200,245,0.3); color: var(--accent2);">跨政策</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- BENCHMARK -->
+<section id="benchmark">
+  <div class="section-tag">維度一</div>
+  <h2 class="section-title reveal">國際標竿案例</h2>
+  <p class="section-desc reveal">從新加坡、日本、歐洲三地成功案例中，提煉可移植的核心機制與關鍵數據。</p>
+
+  <div class="benchmark-full reveal">
+    <div class="benchmark-header">
+      <div class="bm-tab active" onclick="showBM(0)">
+        <div class="bm-country">🇸🇬 Singapore</div>
+        <div class="bm-name">National Steps Challenge</div>
+      </div>
+      <div class="bm-tab" onclick="showBM(1)">
+        <div class="bm-country">🇯🇵 Japan</div>
+        <div class="bm-name">健康マイレージ 制度</div>
+      </div>
+      <div class="bm-tab" onclick="showBM(2)">
+        <div class="bm-country">🇫🇷 France / Europe</div>
+        <div class="bm-name">WePulse 企業健康平台</div>
+      </div>
+    </div>
+
+    <!-- SG -->
+    <div class="bm-content active" id="bm-0">
+      <div class="bm-stats">
+        <div class="stat-block">
+          <div class="stat-num">14%</div>
+          <div class="stat-label">成年人口參與覆蓋率（全國）</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-num">+1,500</div>
+          <div class="stat-label">參與者每日平均增加步數</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-num">74天</div>
+          <div class="stat-label">參與者中位數持續參與天數</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-num">SGD 448M</div>
+          <div class="stat-label">10年預估節省醫療費用</div>
+        </div>
+      </div>
+      <div class="bm-details">
+        <h3>機制說明</h3>
+        <p>由衛生促進局（HPB）主導，每年一季，結合穿戴裝置與手機 APP，透過多種行為改變技術提升身體活動。2024年發表的成本效益分析確認，若每年持續推行十年，屬於節省型政策。</p>
+        <div class="bm-highlights">
+          <div class="bm-highlight">手機計步 + 穿戴裝置雙軌整合，低摩擦同步</div>
+          <div class="bm-highlight">多部會橫向協作（衛生、運動、教育）</div>
+          <div class="bm-highlight">行為改變技術（BehaviorChange Techniques）系統化設計</div>
+          <div class="bm-highlight"><strong style="color: var(--accent)">可移植：</strong>每日步數基礎任務 + 多層次獎勵結構</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JP -->
+    <div class="bm-content" id="bm-1">
+      <div class="bm-stats">
+        <div class="stat-block">
+          <div class="stat-num">72.3%</div>
+          <div class="stat-label">全日本都道府縣已導入健康 APP</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-num">39%</div>
+          <div class="stat-label">代謝症候群參與者兩年後改善率（岡山市）</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-num">¥41,000</div>
+          <div class="stat-label">每人每年節省醫療費用（岡山市）</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-num">2,300+</div>
+          <div class="stat-label">靜岡縣合作兌換店舖數</div>
+        </div>
+      </div>
+      <div class="bm-details">
+        <h3>機制說明</h3>
+        <p>日本各地自治體推行「健康ポイント」制度，以步數、健診受診、運動活動換取點數，可在合作店舖折抵或兌換商品。世田谷區將健康步數整合進地區數位貨幣「せたがやPay」，實現健康行為→在地消費的閉環。</p>
+        <div class="bm-highlights">
+          <div class="bm-highlight">企業（事業所）與個人雙軌參與，群組排行提升動力</div>
+          <div class="bm-highlight">與在地數位支付（せたがやPay）深度整合</div>
+          <div class="bm-highlight">筑波大學合作進行科學成效驗證，建立政策公信力</div>
+          <div class="bm-highlight"><strong style="color: var(--accent)">可移植：</strong>與悠遊付整合 + 企業採購 + 學術驗證合作</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EU -->
+    <div class="bm-content" id="bm-2">
+      <div class="bm-stats">
+        <div class="stat-block">
+          <div class="stat-num">85,000</div>
+          <div class="stat-label">企業員工跨歐洲使用人數</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-num">150</div>
+          <div class="stat-label">合作企業與機構（含BNP巴黎銀行）</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-num">巴黎市政府</div>
+          <div class="stat-label">採購為市府員工健康福利政策</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-num">7+</div>
+          <div class="stat-label">整合裝置平台（Garmin、Strava等）</div>
+        </div>
+      </div>
+      <div class="bm-details">
+        <h3>機制說明</h3>
+        <p>WePulse 是法國企業健康平台，整合 Strava、Garmin、Fitbit 等多元運動數據來源，透過統一後端 API 層進行跨平台數據標準化，讓使用不同裝置的員工在同一競賽情境中競技。政府機構（巴黎市）採購模式可作為台灣運動幣 B2G 商業模式參考。</p>
+        <div class="bm-highlights">
+          <div class="bm-highlight">多裝置統一 API 層，解決數據碎裂問題</div>
+          <div class="bm-highlight">企業採購 → 政府推廣的 B2G 商業模式</div>
+          <div class="bm-highlight">支援多種運動種類（馬拉松、自行車、游泳等）</div>
+          <div class="bm-highlight"><strong style="color: var(--accent)">可移植：</strong>跨裝置統一 API + 企業健康福利採購模式</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TECH INTEGRATION -->
+<div class="section-alt" id="tech">
+  <div class="inner">
+    <div class="section-tag">維度三</div>
+    <h2 class="section-title reveal">技術整合方案分析</h2>
+    <p class="section-desc reveal">三種主要數據串接路徑的優缺點比較，以及數據隱私的實務挑戰。</p>
+
+    <div class="reveal">
+      <table class="int-table">
+        <thead>
+          <tr>
+            <th>方案</th>
+            <th>技術路徑</th>
+            <th>優點</th>
+            <th>缺點</th>
+            <th>建議適用</th>
+            <th>版本</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="scheme-badge" style="background: rgba(0,119,170,0.1); color: var(--accent2); border: 1px solid rgba(0,119,170,0.25);">方案 A</span></td>
+            <td>Apple HealthKit<br>+ Android Health Connect<br><span style="color: var(--muted); font-size: 0.78rem;">被動計步讀取</span></td>
+            <td>
+              <div class="pro">✓ 用戶無感同步</div>
+              <div class="pro">✓ 準確度高</div>
+              <div class="pro">✓ 跨裝置覆蓋廣</div>
+            </td>
+            <td>
+              <div class="con">✗ iOS 限 HealthKit</div>
+              <div class="con">✗ 無法即時串流</div>
+              <div class="con">✗ 不含位置資訊</div>
+            </td>
+            <td>每日步數基礎任務<br>常態給幣核心機制</td>
+            <td><span class="scheme-badge ver-core">v1.0 核心</span></td>
+          </tr>
+          <tr>
+            <td><span class="scheme-badge" style="background: rgba(184,92,0,0.1); color: var(--accent3); border: 1px solid rgba(184,92,0,0.25);">方案 B</span></td>
+            <td>LBS 定位打卡<br>+ 場館 QR Code<br><span style="color: var(--muted); font-size: 0.78rem;">主動觸發型</span></td>
+            <td>
+              <div class="pro">✓ 可核實到場</div>
+              <div class="pro">✓ 防作弊能力強</div>
+              <div class="pro">✓ 場館合作誘因</div>
+            </td>
+            <td>
+              <div class="con">✗ 需用戶主動操作</div>
+              <div class="con">✗ GPS 精度受室內限</div>
+              <div class="con">✗ 流失率較高</div>
+            </td>
+            <td>場館打卡加倍給幣<br>賽事簽到大額獎勵</td>
+            <td><span class="scheme-badge ver-core">v1.0 核心</span></td>
+          </tr>
+          <tr>
+            <td><span class="scheme-badge" style="background: rgba(102,0,204,0.1); color: var(--accent5); border: 1px solid rgba(102,0,204,0.25);">方案 C</span></td>
+            <td>統一運動 API 層<br>Garmin / Strava / Whoop<br><span style="color: var(--muted); font-size: 0.78rem;">第三方平台整合</span></td>
+            <td>
+              <div class="pro">✓ 覆蓋進階運動者</div>
+              <div class="pro">✓ 運動種類多元</div>
+              <div class="pro">✓ 擴展生態廣度</div>
+            </td>
+            <td>
+              <div class="con">✗ 整合複雜度極高</div>
+              <div class="con">✗ 各平台授權迥異</div>
+              <div class="con">✗ 開發成本高</div>
+            </td>
+            <td>馬拉松、登山<br>進階用戶專屬任務</td>
+            <td><span class="scheme-badge ver-ext">v2.0 延伸</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="reveal" style="margin-top: 4rem;">
+      <div class="section-tag">數據隱私挑戰</div>
+      <h3 class="section-title" style="font-size: 1.8rem; margin-bottom: 3rem;">四大實務挑戰</h3>
+
+      <div class="challenge-row">
+        <div>
+          <div class="challenge-num">01</div>
+          <div class="challenge-label">平台碎裂問題</div>
+        </div>
+        <div class="challenge-desc">
+          iOS 使用 HealthKit，Android 使用 Health Connect，兩者架構、數據格式與授權流程完全不同。運動幣 APP 必須維護兩套讀取流程，並在後端建立<strong style="color: var(--text)">「健康數據正規化層（Health Data Normalization Layer）」</strong>，統一轉換格式後才能進入給幣計算引擎。
+        </div>
+      </div>
+
+      <div class="challenge-row">
+        <div>
+          <div class="challenge-num">02</div>
+          <div class="challenge-label">細粒度授權</div>
+        </div>
+        <div class="challenge-desc">
+          兩大平台都要求針對每種數據類型取得明確用戶授權。無法「一次性打包」讀取所有健康數據，必須設計<strong style="color: var(--text)">分階段漸進式授權 UX</strong>（先僅請求步數，用戶信任後再擴展），避免授權介面過於複雜嚇跑新用戶。
+        </div>
+      </div>
+
+      <div class="challenge-row">
+        <div>
+          <div class="challenge-num">03</div>
+          <div class="challenge-label">數據真實性與防刷</div>
+        </div>
+        <div class="challenge-desc">
+          HealthKit 不保證臨床級精準度，部分指標有延遲，且無法即時串流原始感測器信號。需設計<strong style="color: var(--text)">異常偵測演算法</strong>：如步數爆增、位置靜止但步數累積、跨裝置重複計算等異常模式，防止系統性刷幣行為。
+        </div>
+      </div>
+
+      <div class="challenge-row">
+        <div>
+          <div class="challenge-num">04</div>
+          <div class="challenge-label">跨平台數據孤島</div>
+        </div>
+        <div class="challenge-desc">
+          各廠商（Garmin、Fitbit、Apple、Polar）的數據初期侷限在各自生態中，與政府系統整合目前仍屬空白。建議採<strong style="color: var(--text)">最小必要原則</strong>（僅讀步數與運動時間，不讀心率、血壓等敏感醫療數據），並在初次使用時提供清楚的隱私說明書。
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURE MODULES -->
+<section id="features">
+  <div class="section-tag">維度四</div>
+  <h2 class="section-title reveal">APP 功能模組規格</h2>
+  <p class="section-desc reveal">六大核心模組，分三個版本階段逐步建構永續生態圈。</p>
+
+  <div class="modules-grid reveal" style="margin-bottom: 1px;">
+    <div class="module-card">
+      <span class="module-ver ver-core">v1.0 核心</span>
+      <div class="module-title">常態任務引擎</div>
+      <div class="module-desc">行為觸發即時給幣，取代單次抽籤。設計多種任務類型，覆蓋不同運動習慣的使用者。</div>
+      <div class="module-items">
+        <div class="module-item">每日步數達標（每1,000步＝N幣）</div>
+        <div class="module-item">場館到訪打卡（加倍給幣）</div>
+        <div class="module-item">賽事 / 活動參與（大額獎勵）</div>
+        <div class="module-item">健康紀錄自填（週達標加幣）</div>
+        <div class="module-item">每日給幣上限防刷機制</div>
+      </div>
+    </div>
+    <div class="module-card">
+      <span class="module-ver ver-core">v1.0 核心</span>
+      <div class="module-title">點數錢包系統</div>
+      <div class="module-desc">安全、透明的點數帳本，確保每一枚運動幣的可信度與可追溯性。</div>
+      <div class="module-items">
+        <div class="module-item">12個月到期 + 閒置提醒</div>
+        <div class="module-item">點數異常凍結機制</div>
+        <div class="module-item">每日兌換上限限速</div>
+        <div class="module-item">完整異動稽核日誌</div>
+        <div class="module-item">點數贈送（家庭帳戶）</div>
+      </div>
+    </div>
+    <div class="module-card">
+      <span class="module-ver ver-core">v1.0 核心</span>
+      <div class="module-title">身份驗證閘道</div>
+      <div class="module-desc">政府級資安要求，強制一人一帳，杜絕多帳刷幣與身份冒用。</div>
+      <div class="module-items">
+        <div class="module-item">健保卡號 + 手機號雙因素</div>
+        <div class="module-item">TW FidO（行動自然人憑證）</div>
+        <div class="module-item">禁止帳號共用與轉讓</div>
+        <div class="module-item">異常登入地點警報</div>
+        <div class="module-item">社交圖譜異常偵測</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modules-grid2 reveal">
+    <div class="module-card">
+      <span class="module-ver ver-core">v1.0 核心</span>
+      <div class="module-title">遊戲化引擎</div>
+      <div class="module-desc">留存率的關鍵。不是錦上添花，而是維持長期活躍度的必要設計，需納入 v1.0 核心。</div>
+      <div class="module-items">
+        <div class="module-item">全國 / 縣市 / 年齡層排行榜</div>
+        <div class="module-item">成就徽章 + 季節性稀有獎勵</div>
+        <div class="module-item">組隊挑戰（企業 / 學校 / 家庭）</div>
+        <div class="module-item">連續打卡里程碑</div>
+        <div class="module-item">限時挑戰任務</div>
+      </div>
+    </div>
+    <div class="module-card">
+      <span class="module-ver ver-eco">v1.5 生態</span>
+      <div class="module-title">兌換商城</div>
+      <div class="module-desc">運動幣的出口。商家加入聯盟，提供票券、折扣、實體商品，形成在地消費回流。</div>
+      <div class="module-items">
+        <div class="module-item">運動場館 / 課程票券</div>
+        <div class="module-item">運動品牌商品折扣</div>
+        <div class="module-item">健康餐飲優惠</div>
+        <div class="module-item">悠遊付 / 街口整合</div>
+        <div class="module-item">公益捐幣選項</div>
+      </div>
+    </div>
+    <div class="module-card">
+      <span class="module-ver ver-eco">v1.5 生態</span>
+      <div class="module-title">政策數據儀表板</div>
+      <div class="module-desc">從 APP 後台對外提供政策 KPI，讓主管機關即時掌握成效，作為政策調整依據。</div>
+      <div class="module-items">
+        <div class="module-item">每日 / 月活躍用戶趨勢</div>
+        <div class="module-item">縣市分佈 / 年齡層分析</div>
+        <div class="module-item">兌換率 / 熱門商品追蹤</div>
+        <div class="module-item">步數增加量政策成效報告</div>
+        <div class="module-item">開放 API 供研究單位申請</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROADMAP -->
+  <div style="margin-top: 5rem;">
+    <div class="section-tag reveal">建置路徑</div>
+    <h3 class="section-title reveal" style="font-size: 1.8rem; margin-bottom: 3rem;">三階段 Roadmap</h3>
+
+    <div class="roadmap">
+      <div class="roadmap-phase reveal">
+        <div class="roadmap-dot" style="border-color: var(--accent); background: var(--accent);"></div>
+        <div class="roadmap-ver-label">v1.0<br>核心</div>
+        <div class="roadmap-content">
+          <h3>常態任務 + 安全基礎</h3>
+          <div class="roadmap-items">
+            <span class="roadmap-item">HealthKit / Health Connect 整合</span>
+            <span class="roadmap-item">LBS QR 打卡</span>
+            <span class="roadmap-item">TW FidO 身份驗證</span>
+            <span class="roadmap-item">點數錢包</span>
+            <span class="roadmap-item">遊戲化引擎</span>
+            <span class="roadmap-item">防刷 AI</span>
+            <span class="roadmap-item">動滋網帳戶遷移</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="roadmap-phase reveal">
+        <div class="roadmap-dot" style="border-color: var(--accent3);"></div>
+        <div class="roadmap-ver-label">v1.5<br>生態</div>
+        <div class="roadmap-content">
+          <h3>商家聯盟 + 跨域整合</h3>
+          <div class="roadmap-items">
+            <span class="roadmap-item">兌換商城上線</span>
+            <span class="roadmap-item">悠遊付整合</span>
+            <span class="roadmap-item">場館 API 標準化</span>
+            <span class="roadmap-item">企業採購方案</span>
+            <span class="roadmap-item">政策數據儀表板</span>
+            <span class="roadmap-item">賽事主辦方 API</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="roadmap-phase reveal">
+        <div class="roadmap-dot" style="border-color: var(--accent5);"></div>
+        <div class="roadmap-ver-label">v2.0<br>延伸</div>
+        <div class="roadmap-content">
+          <h3>跨政策 + 進階裝置整合</h3>
+          <div class="roadmap-items">
+            <span class="roadmap-item">文化幣跨域點數流通</span>
+            <span class="roadmap-item">數發部政策整合</span>
+            <span class="roadmap-item">Garmin / Strava API</span>
+            <span class="roadmap-item">健康記錄 PHR 整合</span>
+            <span class="roadmap-item">AI 個人化任務推薦</span>
+            <span class="roadmap-item">學術研究開放 API</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- COMPARISON -->
+<section id="compare">
+  <div class="section-tag">差異對照</div>
+  <h2 class="section-title reveal">動滋網 vs 運動幣 APP</h2>
+  <p class="section-desc reveal">兩個產品的本質差異，不是升級，而是轉型。</p>
+
+  <div class="reveal">
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>面向</th>
+          <th>動滋網（現行）</th>
+          <th class="new-col">運動幣 APP（目標）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>平台型態</td>
+          <td>網頁（RWD）</td>
+          <td class="new-col">原生 APP（iOS / Android）</td>
+        </tr>
+        <tr>
+          <td>給幣模式</td>
+          <td>單次抽籤發放</td>
+          <td class="new-col">常態行為連動即時給幣</td>
+        </tr>
+        <tr>
+          <td>使用頻率</td>
+          <td>活動期間限定</td>
+          <td class="new-col">每日主動回訪設計</td>
+        </tr>
+        <tr>
+          <td>數據來源</td>
+          <td>用戶自填申報</td>
+          <td class="new-col">HealthKit / LBS 自動串接</td>
+        </tr>
+        <tr>
+          <td>防刷機制</td>
+          <td>基礎（IP 限制）</td>
+          <td class="new-col">AI 異常偵測 + 身份核實</td>
+        </tr>
+        <tr>
+          <td>生態廣度</td>
+          <td>單一發券功能</td>
+          <td class="new-col">商家兌換 + 跨域整合</td>
+        </tr>
+        <tr>
+          <td>成效追蹤</td>
+          <td>有限後台報表</td>
+          <td class="new-col">政策 KPI 即時儀表板</td>
+        </tr>
+        <tr>
+          <td>用戶回流</td>
+          <td>無常態誘因</td>
+          <td class="new-col">每日任務 + 排行遊戲化</td>
+        </tr>
+        <tr>
+          <td>身份驗證</td>
+          <td>基礎帳號系統</td>
+          <td class="new-col">TW FidO 政府級核實</td>
+        </tr>
+        <tr>
+          <td>點數效期</td>
+          <td>活動截止即失效</td>
+          <td class="new-col">12個月 + 到期警示</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- RISKS -->
+<section id="risks">
+  <div class="section-tag">風險評估</div>
+  <h2 class="section-title reveal">三大關鍵風險與對策</h2>
+  <p class="section-desc reveal">需在規劃階段特別處置的核心風險，每一項都有具體應對方案。</p>
+
+  <div class="risks-grid reveal">
+    <div class="risk-card risk-tech">
+      <div class="risk-type">技術風險</div>
+      <div class="risk-title">iOS / Android 健康數據標準不一致</div>
+      <div class="risk-desc">HealthKit 與 Android Health Connect 架構迥異，數據格式、授權流程、更新頻率皆不同，若直接對接容易產生計算誤差與維護負擔。</div>
+      <div class="risk-solution" style="color: var(--accent2);">
+        建議：在 APP 後端建立統一的「健康數據正規化層」，無論資料來自哪個平台，統一轉換為相同內部格式後再進入給幣計算，解耦 API 差異。
+      </div>
+    </div>
+    <div class="risk-card risk-policy">
+      <div class="risk-type">政策風險</div>
+      <div class="risk-title">個人健康數據的個資法合規</div>
+      <div class="risk-desc">健康數據屬個資法特種個資，蒐集步數等運動數據雖屬較低風險，但若擴展至心率、血壓等生理數據，則涉及更嚴格的規範。</div>
+      <div class="risk-solution" style="color: var(--accent3);">
+        建議：採「最小必要原則」，v1.0 僅讀步數與運動時間，不讀心率等敏感醫療數據。初次使用提供清楚隱私說明書，明確告知用途、保存期限與刪除機制。
+      </div>
+    </div>
+    <div class="risk-card risk-ux">
+      <div class="risk-type">用戶體驗風險</div>
+      <div class="risk-title">長期活躍度下降</div>
+      <div class="risk-desc">即使是新加坡 NSC 成熟案例，也觀察到隨時間推移參與度下降的現象。缺乏持續性誘因的 APP，3 個月後留存率將急速滑落。</div>
+      <div class="risk-solution" style="color: var(--accent4);">
+        建議：遊戲化機制（排行榜、季節性挑戰、稀有成就徽章）需納入 v1.0 核心，而非推遲至 v2.0。每季更新主題任務，持續提供新鮮感。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">運動幣 APP — 系統規劃書 v1.0<br>資深系統架構師 / APP 產品總監 <span style="color: var(--muted);">任上鳴</span></div>
+  <div class="footer-note">本文件整合新加坡 HPB、日本自治體、歐洲 WePulse 等國際案例研究<br>及 Apple HealthKit / Android Health Connect 技術分析</div>
+</footer>
+
+<script>
+// Benchmark tabs
+function showBM(idx) {
+  document.querySelectorAll('.bm-tab').forEach((t,i) => t.classList.toggle('active', i === idx));
+  document.querySelectorAll('.bm-content').forEach((c,i) => c.classList.toggle('active', i === idx));
+}
+
+// Scroll to section (avoid anchor hijacking in iframe)
+function scrollTo(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const top = el.getBoundingClientRect().top + window.scrollY - 72;
+  window.scrollTo({ top, behavior: 'smooth' });
+}
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08 });
+reveals.forEach(r => obs.observe(r));
+
+// Active nav link highlight on scroll
+const sections = ['overview','benchmark','tech','features','compare','risks'];
+const navLinks = document.querySelectorAll('.nav-links a');
+
+function updateActiveNav() {
+  let current = '';
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const top = el.getBoundingClientRect().top;
+    if (top <= 100) current = id;
+  });
+  navLinks.forEach(a => {
+    const matches = a.getAttribute('onclick') && a.getAttribute('onclick').includes("'" + current + "'");
+    a.classList.toggle('active', matches);
+  });
+}
+window.addEventListener('scroll', updateActiveNav, { passive: true });
+updateActiveNav();
+</script>
+</body>
+</html>
